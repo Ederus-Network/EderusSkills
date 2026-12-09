@@ -105,6 +105,9 @@ public class BlockLeveler extends SourceLeveler {
     public void onInteract(PlayerInteractEvent event) {
         if (disabled()) return;
         Player player = event.getPlayer();
+        // NPCs (Citizens) standing on a pressure plate fire a PHYSICAL interact every tick.
+        // They have no loaded user, so getUser would build a throwaway one each time.
+        if (player.hasMetadata("NPC")) return;
         User user = plugin.getUser(player);
 
         Block block = event.getClickedBlock();

@@ -62,6 +62,8 @@ public class ChargedShot extends ManaAbilityProvider {
         if (isDisabled()) return;
 
         Player player = event.getPlayer();
+        // NPCs (Citizens) have no loaded user; failsChecks would build a throwaway one per event.
+        if (player.hasMetadata("NPC")) return;
         if (failsChecks(player)) return;
 
         // Disable toggling when always enabled
