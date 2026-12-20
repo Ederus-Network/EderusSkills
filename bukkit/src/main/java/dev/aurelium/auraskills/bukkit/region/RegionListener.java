@@ -1,7 +1,6 @@
 package dev.aurelium.auraskills.bukkit.region;
 
 import dev.aurelium.auraskills.bukkit.AuraSkills;
-import dev.aurelium.auraskills.common.region.Region;
 import dev.aurelium.auraskills.common.region.RegionCoordinate;
 import dev.aurelium.auraskills.common.scheduler.TaskRunnable;
 import org.bukkit.Chunk;
@@ -29,20 +28,8 @@ public class RegionListener implements Listener {
         int regionZ = (int) Math.floor((double) chunk.getZ() / 32.0);
 
         RegionCoordinate regionCoordinate = new RegionCoordinate(event.getWorld().getName(), regionX, regionZ);
-        Region region = regionManager.getRegion(regionCoordinate);
 
-        if (region == null || region.shouldReload()) {
-            plugin.getScheduler().executeAsync(() -> {
-                Region obtainedRegion = regionManager.getRegion(regionCoordinate);
-                if (obtainedRegion == null) {
-                    obtainedRegion = new Region(event.getWorld().getName(), regionX, regionZ);
-                    regionManager.setRegion(regionCoordinate, obtainedRegion);
-                    regionManager.loadRegion(obtainedRegion);
-                } else if (obtainedRegion.shouldReload()) {
-                    regionManager.loadRegion(obtainedRegion);
-                }
-            });
-        }
+        regionManager.getOrScheduleLoad(regionCoordinate);
     }
 
     public void startSaveTimer() {

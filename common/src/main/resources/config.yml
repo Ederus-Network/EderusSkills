@@ -195,6 +195,7 @@ data_validation:
   correct_over_max_level: false
 on_death:
   reset_skills: false
+  skill_loss_percent: 100
   reset_xp: false
   reset_xp_ratio: 0
 auto_save:
@@ -270,6 +271,30 @@ source:
     gain_period_ticks: 12000
   entity:
     give_alchemy_on_potion_combat: false
+commands:
+  mana:
+    enabled: true
+    aliases:
+    - mana
+  skills:
+    enabled: true
+    aliases:
+    - skills
+    - sk
+    - skill
+    toggle:
+      aliases:
+      - abtoggle
+    top:
+      aliases:
+      - skilltop
+    rank:
+      aliases:
+      - skillrank
+  stats:
+    enabled: true
+    aliases:
+    - stats
 menus:
   lore_wrapping_width: 43
   placeholder_api: true

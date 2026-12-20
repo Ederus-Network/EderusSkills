@@ -42,6 +42,7 @@ public abstract class StorageProvider {
             lockAcquired = lock.readLock().tryLock(LOAD_TIMEOUT_MS, TimeUnit.MILLISECONDS);
             if (!lockAcquired) {
                 plugin.logger().warn("Load timout exceeded for user " + uuid);
+                return;
             }
 
             User user = loadRaw(uuid, platformPlayer);
@@ -53,9 +54,8 @@ public abstract class StorageProvider {
                 plugin.getStatManager().recalculateStats(user, false);
                 // Applies user item/armor modifiers for the first time
                 plugin.getModifierManager().applyModifiers(user, false);
-                plugin.getStatManager().reloadAllTraits(user);
-
                 plugin.getEventHandler().callUserLoadEvent(user); // Call event
+                plugin.getStatManager().reloadAllTraits(user);
             });
 
             // Update permissions
